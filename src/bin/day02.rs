@@ -1,13 +1,11 @@
-use std::collections::HashMap;
-
-use advent26::input;
+use advent26::{input, time};
 
 fn main() -> anyhow::Result<()> {
     let input = input()?;
-    let input: Vec<char> = input[0..input.len() - 1].chars().collect();
+    let input: Vec<char> = input[0..input.len() - 1].trim_end().chars().collect();
 
-    part1(&input);
-    part2(&input);
+    dbg!(time(part1, &input));
+    dbg!(time(part2, &input));
 
     Ok(())
 }
@@ -25,24 +23,24 @@ const fn num(char: char) -> u32 {
     }
 }
 
-fn part1(input: &[char]) {
+fn part1(input: &[char]) -> u32 {
     let mut dist = 0;
     let mut cur = num('r');
     for &waypoint in input {
         let next = num(waypoint);
         if cur < next {
             // if, e.g, we are on 'r', with the instruction 'o',
-            // num('r') < num('o'), so  
+            // num('r') < num('o'), so:
             dist += next - cur;
         } else {
             dist += 6 - (cur - next);
         }
         cur = next;
     }
-    println!("{dist}");
+    dist
 }
 
-fn part2(input: &[char]) {
+fn part2(input: &[char]) -> u32 {
     // the max value is 'v'
     let mut map: [u32; num('v') as usize] = [0; _];
 
@@ -59,5 +57,5 @@ fn part2(input: &[char]) {
         // e.g r->v v->b, which is always distance 1 away
         dist -= 1;
     }
-    println!("{dist}");
+    dist
 }
