@@ -12,7 +12,8 @@ fn main() -> anyhow::Result<()> {
     Ok(())
 }
 
-fn num(char: char) -> u32 {
+#[inline]
+const fn num(char: char) -> u32 {
     match char {
         'r' => 1,
         'o' => 2,
@@ -42,15 +43,15 @@ fn part1(input: &[char]) {
 }
 
 fn part2(input: &[char]) {
-    let mut map: HashMap<char, u32> = HashMap::new();
+    // the max value is 'v'
+    let mut map: [u32; num('v') as usize] = [0; _];
 
     for &char in input {
-        let count = map.entry(char).or_default();
-        *count += 1;
+        map[num(char) as usize - 1] += 1;
     }
 
     let mut dist = 0;
-    for count in map.values() {
+    for count in map.iter().filter(|c| **c > 0) {
         // we put the program in r...v..b..g..y..o
         // so that there is distance 6 per character
         dist += 6 * count;
