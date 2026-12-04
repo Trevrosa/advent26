@@ -20,6 +20,7 @@ fn main() -> anyhow::Result<()> {
 }
 
 fn part1(nums: &[(&str, u32)]) {
+    // nums is sorted in ascending order, meaning the largest 3 items are the last 3.
     let most: Vec<u32> = nums
         .iter()
         .rev()
@@ -31,6 +32,7 @@ fn part1(nums: &[(&str, u32)]) {
 }
 
 fn part2(nums: &[(&str, u32)]) {
+    // nums is sorted in ascending order, meaning the smallest 3 items are the first 3.
     let least: Vec<u32> = nums
         .iter()
         .take(3)
