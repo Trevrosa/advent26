@@ -1,8 +1,13 @@
+use std::time::Instant;
+
 use advent26::{input, time};
 
 fn main() -> anyhow::Result<()> {
     let input = input()?;
+
+    let processing = Instant::now();
     let input: Vec<char> = input.trim_end().chars().collect();
+    dbg!(processing.elapsed());
 
     dbg!(time(part1, &input));
     dbg!(time(part2, &input));
