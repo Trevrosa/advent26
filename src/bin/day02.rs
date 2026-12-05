@@ -2,7 +2,7 @@ use advent26::{input, time};
 
 fn main() -> anyhow::Result<()> {
     let input = input()?;
-    let input: Vec<char> = input[0..input.len() - 1].trim_end().chars().collect();
+    let input: Vec<char> = input.trim_end().chars().collect();
 
     dbg!(time(part1, &input));
     dbg!(time(part2, &input));
