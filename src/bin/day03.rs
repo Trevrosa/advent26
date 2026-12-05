@@ -21,7 +21,7 @@ fn part1(input: &[char]) -> u32 {
     let grid = input.iter().take_while(|c| **c != '\n').count() + 1;
 
     let mut count = 0;
-    // for every pair of '#'s in a line, get their `distance`s and check if there is a '#' `distance` under both '#'s in the pair  
+    // for every pair of '#'s in a line, get their `distance`s and check if there is a '#' `distance` under both '#'s in the pair
     for (i, &char) in input.iter().enumerate() {
         if char != '#' {
             continue;
