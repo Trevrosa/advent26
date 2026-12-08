@@ -11,7 +11,7 @@ fn main() -> anyhow::Result<()> {
     dbg!(processing.elapsed());
 
     dbg!(time(part1, &input));
-    // dbg!(time(part2, &input));
+    dbg!(time(part2, &input));
 
     Ok(())
 }
@@ -44,4 +44,41 @@ fn part1(input: &[char]) -> u32 {
         }
     }
     count
+}
+
+fn part2(input: &[char]) -> u32 {
+    let grid = input.iter().take_while(|c| **c != '\n').count() + 1;
+
+    let mut squares = 0;
+    'lines: for (i, &char) in input.iter().enumerate() {
+        if char != '#' {
+            continue;
+        }
+
+        for lines in 0..((input.len() - i) / grid) {
+            let rest_of_line = input[i + lines * grid + 1..]
+                .iter()
+                .take_while(|c| **c != '\n');
+            for (col, &char) in rest_of_line.enumerate() {
+                if char != '#' {
+                    continue;
+                }
+                // down `col` lines, left `lines` cols
+                let offset = col * grid - lines;
+                // from `grid[i]`
+                let bot_left = i + offset;
+                // from `grid[top_right]`
+                let bot_right = (i + lines * grid + col) + offset;
+                if input.len() > bot_right.max(bot_left)
+                    && input[bot_left] == '#'
+                    && input[bot_right] == '#'
+                {
+                    squares += 1;
+                    continue 'lines;
+                }
+            }
+        }
+    }
+
+    squares
 }
